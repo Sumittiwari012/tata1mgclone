@@ -1,0 +1,26 @@
+# .gitignore
+
+### Node ###
+node_modules/
+dist/
+.npm/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnp/
+.pnp.js
+
+### .NET ###
+bin/
+obj/
+*.user
+*.suo
+*.sln.docstates
+*.vs/
+*.sln
+*.csproj.user
+/Properties/launchSettings.json
+appsettings.Development.json
+
+### IDE ###
+.vscode/
