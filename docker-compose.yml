@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  # Our .NET Web API Service
+  api:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: 1mg_clone_api_mysql
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=https://+:8080
+      # THIS IS THE NEW CONNECTION STRING FOR MYSQL
+      - ConnectionStrings__DefaultConnection=Server=db;Port=3306;Database=onemg_db;Uid=root;Pwd=A_Str0ng_P@ssw0rd!;
+    depends_on:
+      - db
+    networks:
+      - 1mg-network
+
+  # THIS IS OUR NEW MYSQL DATABASE SERVICE
+  db:
+    image: mysql:8.0
+    container_name: 1mg_clone_db_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: "A_Str0ng_P@ssw0rd!"
+      MYSQL_DATABASE: "onemg_db" # This creates the database for us on startup
+    ports:
+      - "3306:3306" # MySQL's default port is 3306
+    networks:
+      - 1mg-network
+
+networks:
+  1mg-network:
+    driver: bridge
