@@ -1,5 +1,6 @@
 ﻿using API.Models;
 using API.ProjectData;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -68,6 +69,7 @@ namespace API.Controller
 
         [HttpPost]
         [Route("addproduct")]
+        [Authorize]
         public async Task<ActionResult> AddProduct(product np)
         {
             try
